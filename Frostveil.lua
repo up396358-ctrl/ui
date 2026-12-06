@@ -1253,7 +1253,7 @@ function Library:CreateWindow(config)
     addColorPickerRow("Accent", "AccentColor")
     addColorPickerRow("Background", "BackgroundColor")
     addColorPickerRow("Titles", "FontColor")
-    addColorPickerRow("Text (labels / toggles / buttons / dropdowns / sliders / keybinds)", "ElementTextColor")
+    addColorPickerRow("Text Color", "ElementTextColor")
 
     -- Background texture dropdown
     Create("TextLabel", {
@@ -3849,7 +3849,7 @@ end
 -- END OF LIBRARY — return for loadstring
 -- ══════════════════════════════════════════════════════════════════════════════
 
-print("[Frostveil] v2.0.0 loaded")
+print("Enjoy Hollowoodz V2")
 
 
 -- ══════════════════════════════════════════════════════════════════════════════
@@ -7618,6 +7618,6 @@ function Library:ShowLoadingScreen(opts)
     return overlay
 end
 
-print("[Frostveil] v2.0.0 loaded")
+print("HOllowoodz v2 fully loaded ")
 
 return Library
