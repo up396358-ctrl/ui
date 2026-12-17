@@ -949,7 +949,7 @@ function Library:CreateWindow(config)
     -- Mascot sits ON the top edge of the UI (legs in the header gap, body outside).
     -- Parent = ScreenGui so Outer / UICorner never clips the character.
     local MASCOT_SIZE = 150
-    local MASCOT_LEG_INSET = 48 -- feet rest on the top bar (close the floating gap)
+    local MASCOT_LEG_INSET = 95 -- feet rest on the top bar (close the floating gap)
     local Mascot = Create("ImageLabel", {
         Name = "BlueberryMascot",
         BackgroundTransparency = 1,
