@@ -946,20 +946,70 @@ function Library:CreateWindow(config)
     })
     Library:AddToRegistry(TitleLabel, { TextColor3 = "FontColor" })
 
-    -- Mascot in the top-center gap between title and search (no overlap on either)
+    -- Mascot sits ON the top edge of the UI (legs in the header gap, body outside).
+    -- Parent = ScreenGui so Outer / UICorner never clips the character.
+    local MASCOT_SIZE = 150
+    local MASCOT_LEG_INSET = 22 -- how much of the feet sit into the top bar
     local Mascot = Create("ImageLabel", {
         Name = "BlueberryMascot",
         BackgroundTransparency = 1,
         BorderSizePixel = 0,
         Image = "rbxassetid://114259029457795",
-        Size = UDim2.fromOffset(92, 92),
-        Position = UDim2.new(0.5, 0, 0, -30),
-        AnchorPoint = Vector2.new(0.5, 0),
+        Size = UDim2.fromOffset(MASCOT_SIZE, MASCOT_SIZE),
+        Position = UDim2.fromOffset(0, 0),
+        AnchorPoint = Vector2.new(0, 0),
         ScaleType = Enum.ScaleType.Fit,
-        ZIndex = 100,
-        Parent = Outer,
+        ZIndex = 300,
+        Visible = false,
+        Parent = ScreenGui,
     })
     Window.Mascot = Mascot
+
+    local function updateMascotPos()
+        if not Outer or not Outer.Parent then
+            Mascot.Visible = false
+            return
+        end
+        if not Outer.Visible then
+            Mascot.Visible = false
+            return
+        end
+        local absPos = Outer.AbsolutePosition
+        local absSize = Outer.AbsoluteSize
+        if absSize.X < 10 or absSize.Y < 10 then
+            Mascot.Visible = false
+            return
+        end
+        -- Match window scale (mobile UIScale lives on Outer)
+        local scale = 1
+        pcall(function()
+            if Window.UIScale and Window.UIScale.Scale and Window.UIScale.Scale > 0.05 then
+                scale = Window.UIScale.Scale
+            end
+        end)
+        local w = MASCOT_SIZE * scale
+        local h = MASCOT_SIZE * scale
+        local inset = MASCOT_LEG_INSET * scale
+        -- Centered on top of the window: bottom of sprite sits on the top bar
+        Mascot.Size = UDim2.fromOffset(w, h)
+        Mascot.Position = UDim2.fromOffset(
+            absPos.X + (absSize.X * 0.5) - (w * 0.5),
+            absPos.Y - h + inset
+        )
+        Mascot.Visible = true
+    end
+    Window.UpdateMascot = updateMascotPos
+
+    Outer:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateMascotPos)
+    Outer:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateMascotPos)
+    Outer:GetPropertyChangedSignal("Visible"):Connect(updateMascotPos)
+    pcall(function()
+        if Window.UIScale then
+            Window.UIScale:GetPropertyChangedSignal("Scale"):Connect(updateMascotPos)
+        end
+    end)
+    task.defer(updateMascotPos)
+    task.delay(0.2, updateMascotPos)
 
     local isMinimized = false
     local fullSize = size
@@ -1928,6 +1978,7 @@ function Library:CreateWindow(config)
         })
         t:Play()
         t.Completed:Connect(function() windowBusy = false end)
+        if Window.UpdateMascot then task.defer(Window.UpdateMascot) end
     end
 
     local function animateHide()
@@ -1941,6 +1992,7 @@ function Library:CreateWindow(config)
             Outer.Visible = false
             windowScale.Scale = 1
             windowBusy = false
+            if Window.UpdateMascot then task.defer(Window.UpdateMascot) end
         end)
     end
 
