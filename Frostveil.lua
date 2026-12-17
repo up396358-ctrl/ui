@@ -1,21 +1,3 @@
---[[
-╔══════════════════════════════════════════════════════════════════════════════╗
-║                                                                              ║
-║   F R O S T V E I L   U I   L I B R A R Y                                    ║
-║   Version 2.0.0                                                              ║
-║                                                                              ║
-║   Complete custom Roblox UI library.                                         ║
-║   Public API mirrors LinoriaLib for familiarity.                             ║
-║   Visual design is original — left sidebar + content layout                  ║
-║   inspired by reference, polished into an icy / dark premium aesthetic.      ║
-║   No logo watermark. Full background texture (asset id) support.             ║
-║   Live falling snow particle system.                                         ║
-║                                                                              ║
-║   Intended for GitHub distribution.                                          ║
-║                                                                              ║
-╚══════════════════════════════════════════════════════════════════════════════╝
-]]
-
 local Players           = game:GetService("Players")
 local TweenService      = game:GetService("TweenService")
 local UserInputService  = game:GetService("UserInputService")
@@ -944,6 +926,21 @@ function Library:CreateWindow(config)
     })
     Library:AddToRegistry(TitleLabel, { TextColor3 = "FontColor" })
 
+    -- Mascot sits in the open top-center gap between title and search
+    local Mascot = Create("ImageLabel", {
+        Name = "BlueberryMascot",
+        BackgroundTransparency = 1,
+        BorderSizePixel = 0,
+        Image = "rbxassetid://114259029457795",
+        Size = UDim2.fromOffset(92, 92),
+        Position = UDim2.new(0.5, 0, 0, -30),
+        AnchorPoint = Vector2.new(0.5, 0),
+        ScaleType = Enum.ScaleType.Fit,
+        ZIndex = 25,
+        Parent = Outer,
+    })
+    Window.Mascot = Mascot
+
     local isMinimized = false
     local fullSize = size
 
@@ -1253,7 +1250,7 @@ function Library:CreateWindow(config)
     addColorPickerRow("Accent", "AccentColor")
     addColorPickerRow("Background", "BackgroundColor")
     addColorPickerRow("Titles", "FontColor")
-    addColorPickerRow("Text Color", "ElementTextColor")
+    addColorPickerRow("Text (labels / toggles / buttons / dropdowns / sliders / keybinds)", "ElementTextColor")
 
     -- Background texture dropdown
     Create("TextLabel", {
@@ -1271,10 +1268,10 @@ function Library:CreateWindow(config)
         { Name = "Original", Id = "125296886011244" },
         { Name = "Money", Id = "123207755204057" },
         { Name = "SpongeBob", Id = "113644467007667" },
-        { Name = "Patrick", Id = "98569609705523" },
-        { Name = "Pocoyo", Id = "75503978377990" },
+        { Name = "Patrick", Id = "130152189846750" },
+        { Name = "Pocoyo", Id = "134844262260089" },
         { Name = "The Thinker", Id = "71890428605210" },
-        { Name = "Hwz", Id = "139744518359531" },
+        { Name = "Hwz", Id = "134780559674403" },
         { Name = "Rick n Morty", Id = "93561351506989" },
         { Name = "Hollowoodz", Id = "120607586298139" },
         { Name = "100$", Id = "76496312144969" },
@@ -3849,7 +3846,7 @@ end
 -- END OF LIBRARY — return for loadstring
 -- ══════════════════════════════════════════════════════════════════════════════
 
-print("Enjoy Hollowoodz V2")
+print("[Frostveil] v2.0.0 loaded")
 
 
 -- ══════════════════════════════════════════════════════════════════════════════
@@ -7618,6 +7615,6 @@ function Library:ShowLoadingScreen(opts)
     return overlay
 end
 
-print("HOllowoodz v2 fully loaded ")
+print("[Frostveil] v2.0.0 loaded")
 
 return Library
