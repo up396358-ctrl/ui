@@ -1320,7 +1320,7 @@ function Library:CreateWindow(config)
     addColorPickerRow("Accent", "AccentColor")
     addColorPickerRow("Background", "BackgroundColor")
     addColorPickerRow("Titles", "FontColor")
-    addColorPickerRow("Text (labels / toggles / buttons / dropdowns / sliders / keybinds)", "ElementTextColor")
+    addColorPickerRow("Text colors", "ElementTextColor")
 
     -- Background texture dropdown
     Create("TextLabel", {
@@ -1338,10 +1338,10 @@ function Library:CreateWindow(config)
         { Name = "Original", Id = "125296886011244" },
         { Name = "Money", Id = "123207755204057" },
         { Name = "SpongeBob", Id = "113644467007667" },
-        { Name = "Patrick", Id = "130152189846750" },
-        { Name = "Pocoyo", Id = "134844262260089" },
+        { Name = "Patrick", Id = "98569609705523" },
+        { Name = "Pocoyo", Id = "76046731513846" },
         { Name = "The Thinker", Id = "71890428605210" },
-        { Name = "Hwz", Id = "134780559674403" },
+        { Name = "Hwz", Id = "114019424716952 " },
         { Name = "Rick n Morty", Id = "93561351506989" },
         { Name = "Hollowoodz", Id = "120607586298139" },
         { Name = "100$", Id = "76496312144969" },
