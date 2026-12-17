@@ -1,3 +1,21 @@
+--[[
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║   F R O S T V E I L   U I   L I B R A R Y                                    ║
+║   Version 2.0.0                                                              ║
+║                                                                              ║
+║   Complete custom Roblox UI library.                                         ║
+║   Public API mirrors LinoriaLib for familiarity.                             ║
+║   Visual design is original — left sidebar + content layout                  ║
+║   inspired by reference, polished into an icy / dark premium aesthetic.      ║
+║   No logo watermark. Full background texture (asset id) support.             ║
+║   Live falling snow particle system.                                         ║
+║                                                                              ║
+║   Intended for GitHub distribution.                                          ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+]]
+
 local Players           = game:GetService("Players")
 local TweenService      = game:GetService("TweenService")
 local UserInputService  = game:GetService("UserInputService")
@@ -850,7 +868,9 @@ function Library:CreateWindow(config)
         Parent = Outer,
     })
     Round(BgImage, 12)
-    Outer.ClipsDescendants = true
+    BgImage.ClipsDescendants = true
+    -- Keep Outer unclipped so the mascot can hang off the top/right edge
+    Outer.ClipsDescendants = false
     Window.BackgroundImageLabel = BgImage
 
     -- Minimal overlay — background texture fully visible
@@ -926,7 +946,7 @@ function Library:CreateWindow(config)
     })
     Library:AddToRegistry(TitleLabel, { TextColor3 = "FontColor" })
 
-    -- Mascot sits in the open top-center gap between title and search
+    -- Mascot in the top-center gap between title and search (no overlap on either)
     local Mascot = Create("ImageLabel", {
         Name = "BlueberryMascot",
         BackgroundTransparency = 1,
@@ -936,7 +956,7 @@ function Library:CreateWindow(config)
         Position = UDim2.new(0.5, 0, 0, -30),
         AnchorPoint = Vector2.new(0.5, 0),
         ScaleType = Enum.ScaleType.Fit,
-        ZIndex = 25,
+        ZIndex = 100,
         Parent = Outer,
     })
     Window.Mascot = Mascot
