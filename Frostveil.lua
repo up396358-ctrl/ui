@@ -949,7 +949,7 @@ function Library:CreateWindow(config)
     -- Mascot sits ON the top edge of the UI (legs in the header gap, body outside).
     -- Parent = ScreenGui so Outer / UICorner never clips the character.
     local MASCOT_SIZE = 150
-    local MASCOT_LEG_INSET = 95 -- feet rest on the top bar (close the floating gap)
+    local MASCOT_LEG_INSET = 95 -- higher = lower on screen (feet into top bar)
     local Mascot = Create("ImageLabel", {
         Name = "BlueberryMascot",
         BackgroundTransparency = 1,
@@ -1320,7 +1320,7 @@ function Library:CreateWindow(config)
     addColorPickerRow("Accent", "AccentColor")
     addColorPickerRow("Background", "BackgroundColor")
     addColorPickerRow("Titles", "FontColor")
-    addColorPickerRow("Text colors", "ElementTextColor")
+    addColorPickerRow("Text color ", "ElementTextColor")
 
     -- Background texture dropdown
     Create("TextLabel", {
@@ -1339,9 +1339,9 @@ function Library:CreateWindow(config)
         { Name = "Money", Id = "123207755204057" },
         { Name = "SpongeBob", Id = "113644467007667" },
         { Name = "Patrick", Id = "98569609705523" },
-        { Name = "Pocoyo", Id = "76046731513846" },
+        { Name = "Pocoyo", Id = "75503978377990" },
         { Name = "The Thinker", Id = "71890428605210" },
-        { Name = "Hwz", Id = "114019424716952 " },
+        { Name = "Hwz", Id = "139744518359531" },
         { Name = "Rick n Morty", Id = "93561351506989" },
         { Name = "Hollowoodz", Id = "120607586298139" },
         { Name = "100$", Id = "76496312144969" },
@@ -1413,6 +1413,93 @@ function Library:CreateWindow(config)
             bgList.Size = UDim2.new(1, 0, 0, #bgTextures * 28 + 8)
         else
             bgList.Size = UDim2.new(1, 0, 0, 0)
+        end
+    end)
+
+    -- Section: Mascot Design
+    Create("TextLabel", {
+        BackgroundTransparency = 1,
+        Size = UDim2.new(1, 0, 0, 20),
+        Font = Enum.Font.GothamBold,
+        Text = "Mascot Design",
+        TextSize = 13,
+        TextColor3 = Library.AccentColor,
+        TextXAlignment = Enum.TextXAlignment.Left,
+        ZIndex = 202,
+        Parent = SettingsScroll,
+    })
+    local mascotDesigns = {
+        { Name = "Blueberry", Id = "114259029457795" },
+        { Name = "Range Mode", Id = "84369953738372" },
+        { Name = "Red Draco", Id = "70774051844429" },
+        { Name = "Blue Draco", Id = "137005382083222" },
+        { Name = "Christmas Hollowoodz", Id = "84886603210681" },
+        { Name = "Hollowoodz", Id = "96280865037358" },
+    }
+    local mascotDrop = Create("TextButton", {
+        BackgroundColor3 = Color3.fromRGB(20, 28, 42),
+        BackgroundTransparency = 0.35,
+        BorderSizePixel = 0,
+        Size = UDim2.new(1, 0, 0, 30),
+        Font = Enum.Font.GothamMedium,
+        Text = "  Blueberry  ▼",
+        TextSize = 12,
+        TextColor3 = Color3.fromRGB(245, 245, 250),
+        TextXAlignment = Enum.TextXAlignment.Left,
+        AutoButtonColor = false,
+        ZIndex = 202,
+        Parent = SettingsScroll,
+    })
+    Round(mascotDrop, 8)
+    Stroke(mascotDrop, Color3.fromRGB(60, 80, 110), 1, 0.5)
+    local mascotList = Create("Frame", {
+        BackgroundColor3 = Color3.fromRGB(14, 18, 28),
+        BackgroundTransparency = 0.08,
+        BorderSizePixel = 0,
+        Size = UDim2.new(1, 0, 0, 0),
+        Visible = false,
+        ZIndex = 310,
+        Parent = SettingsScroll,
+        ClipsDescendants = true,
+    })
+    Round(mascotList, 8)
+    ListLayout(mascotList, 2)
+    Padding(mascotList, 4, 4, 4, 4)
+    for _, design in ipairs(mascotDesigns) do
+        local opt = Create("TextButton", {
+            BackgroundColor3 = Color3.fromRGB(20, 28, 42),
+            BackgroundTransparency = 0.25,
+            BorderSizePixel = 0,
+            Size = UDim2.new(1, 0, 0, 26),
+            Font = Enum.Font.Gotham,
+            Text = "  " .. design.Name,
+            TextSize = 12,
+            TextColor3 = Color3.fromRGB(245, 245, 250),
+            TextXAlignment = Enum.TextXAlignment.Left,
+            AutoButtonColor = false,
+            ZIndex = 311,
+            Parent = mascotList,
+        })
+        Round(opt, 5)
+        opt.MouseButton1Click:Connect(function()
+            mascotDrop.Text = "  " .. design.Name .. "  ▼"
+            mascotList.Visible = false
+            mascotList.Size = UDim2.new(1, 0, 0, 0)
+            if Mascot then
+                Mascot.Image = "rbxassetid://" .. tostring(design.Id)
+                if Window.UpdateMascot then
+                    task.defer(Window.UpdateMascot)
+                end
+            end
+            Library:Notify("Mascot: " .. design.Name, 1.5)
+        end)
+    end
+    mascotDrop.MouseButton1Click:Connect(function()
+        mascotList.Visible = not mascotList.Visible
+        if mascotList.Visible then
+            mascotList.Size = UDim2.new(1, 0, 0, #mascotDesigns * 28 + 8)
+        else
+            mascotList.Size = UDim2.new(1, 0, 0, 0)
         end
     end)
 
